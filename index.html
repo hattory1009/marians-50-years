@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Марианна · 50 лет</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fcf5f0;
+            color: #3a3a3a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 40px 20px 40px 20px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #f0d5c0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gold-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #d4af37, #f5e7b2, #d4af37);
+        }
+
+        .flower {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 12rem;
+            color: rgba(212, 175, 55, 0.1);
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .hero {
+            text-align: center;
+            position: relative;
+        }
+
+        .years {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+        }
+
+        .name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            color: #4a3b2f;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #7f6e5d;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .timer-section {
+            background: #ffffff;
+            border: 2px solid #d4af37;
+            border-radius: 60px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .timer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .timer-item {
+            min-width: 100px;
+        }
+
+        .timer-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #4a3b2f;
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #7f6e5d;
+            letter-spacing: 2px;
+        }
+
+        .date-section {
+            background: #fcf5f0;
+            border-radius: 60px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+            border: 2px solid #d4af37;
+        }
+
+        .date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #4a3b2f;
+            margin-bottom: 10px;
+        }
+
+        .date span {
+            color: #d4af37;
+        }
+
+        .time {
+            font-size: 2rem;
+            color: #7f6e5d;
+            font-weight: 500;
+        }
+
+        .location-section {
+            background: #ffffff;
+            border: 2px solid #d4af37;
+            border-radius: 40px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .location-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .location-address {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .location-place {
+            font-size: 1.8rem;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .map-container {
+            margin: 30px 0;
+            border: 3px solid #d4af37;
+            border-radius: 30px;
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 20px;
+            background: #d4af37;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .map-link:hover {
+            background: #b38f2c;
+            transform: translateY(-5px);
+        }
+
+        .message-section {
+            background: #fcf5f0;
+            border-radius: 40px;
+            padding: 50px;
+            margin: 40px 0;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+            border: 1px solid #e0d6c5;
+        }
+
+        .message-section p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-top: 20px;
+        }
+
+        .guests-section {
+            background: #ffffff;
+            border: 2px solid #d4af37;
+            border-radius: 40px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .guests-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #d4af37;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
+        }
+
+        .guests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .guest-item {
+            background: #fcf5f0;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 1px solid #e0d6c5;
+            transition: 0.3s;
+        }
+
+        .guest-item:hover {
+            background: #d4af37;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .guest-item.pair {
+            font-weight: 600;
+            background: #f5e7d9;
+        }
+
+        .contacts-section {
+            background: #4a3b2f;
+            color: white;
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .contacts-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .contact-btn {
+            background: transparent;
+            border: 3px solid #d4af37;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 220px;
+            justify-content: center;
+        }
+
+        .contact-btn:hover {
+            background: #d4af37;
+            color: #4a3b2f;
+            transform: translateY(-5px);
+        }
+
+        .contact-phone {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #d4af37;
+            margin: 20px 0;
+            letter-spacing: 2px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #7f6e5d;
+            font-size: 1.1rem;
+            border-top: 2px solid #d4af37;
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 30px; }
+            .years { font-size: 5rem; }
+            .name { font-size: 2.8rem; }
+            .timer-number { font-size: 2.8rem; }
+            .date { font-size: 2.8rem; }
+            .time { font-size: 1.5rem; }
+            .location-place { font-size: 1.4rem; }
+            .map-container { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ШАПКА -->
+        <div class="card">
+            <div class="gold-line"></div>
+            <div class="flower">🌸</div>
+            
+            <div class="hero">
+                <div class="years">50</div>
+                <div class="name">МАРИАННА</div>
+                <div class="subtitle">ЮБИЛЕЙ</div>
+            </div>
+        </div>
+
+        <!-- ТАЙМЕР + ДАТА -->
+        <div class="card">
+            <div class="timer-section">
+                <div class="timer-title">⏳ ДО ЮБИЛЕЯ ОСТАЛОСЬ</div>
+                <div class="timer-grid" id="countdown">
+                    <div class="timer-item">
+                        <div class="timer-number" id="days">00</div>
+                        <div class="timer-label">ДНЕЙ</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="hours">00</div>
+                        <div class="timer-label">ЧАСОВ</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="minutes">00</div>
+                        <div class="timer-label">МИНУТ</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="seconds">00</div>
+                        <div class="timer-label">СЕКУНД</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="date-section">
+                <div class="date">3 <span>АПРЕЛЯ</span> 2026</div>
+                <div class="time">17:00 · СБОР ГОСТЕЙ</div>
+            </div>
+        </div>
+
+        <!-- ЛОКАЦИЯ + КАРТА -->
+        <div class="card">
+            <div class="location-section">
+                <div class="location-title">📍 МЕСТО ВСТРЕЧИ</div>
+                <div class="location-address">г. Якутск, проспект Ленина, 47</div>
+                <div class="location-place">ТЕАТР ЭСТРАДЫ</div>
+                
+                <!-- КАРТА (ЯНДЕКС) — ТОЧНО НА ТЕАТР ЭСТРАДЫ -->
+                <div class="map-container">
+                    <iframe src="https://yandex.ru/map-widget/v1/?ll=129.720539%2C62.019363&z=18&pt=129.720539%2C62.019363%2Cpm2dpl&mode=whatshere" allowfullscreen></iframe>
+                </div>
+                
+                <a href="https://yandex.ru/maps/?pt=129.720539,62.019363&z=18&l=map" class="map-link" target="_blank">
+                    🗺️ ОТКРЫТЬ КАРТУ
+                </a>
+            </div>
+        </div>
+
+        <!-- ТЕКСТ ПРИГЛАШЕНИЯ -->
+        <div class="card">
+            <div class="message-section">
+                <p>Дорогие мои!</p>
+                <p>50 лет — это не просто дата.<br>
+                Это целая жизнь, наполненная вами — моими самыми близкими и родными людьми.</p>
+                <p>Приглашаю вас разделить со мной радость этого вечера.<br>
+                Будем вспоминать, смеяться, танцевать и просто быть вместе.</p>
+                <p>С меня — тёплая атмосфера и вкусный ужин.<br>
+                С вас — хорошее настроение и улыбки.</p>
+                <div class="signature">С любовью, Марианна ❤️</div>
+            </div>
+        </div>
+
+        <!-- ГОСТИ (СПИСОК) -->
+        <div class="card">
+            <div class="guests-section">
+                <div class="guests-title">👥 ГОСТИ</div>
+                <div class="guests-grid">
+                    <div class="guest-item pair">Матрена Петровна & Василий Александрович</div>
+                    <div class="guest-item">Мосова Валя</div>
+                    <div class="guest-item">Софронов Лазарь</div>
+                    <div class="guest-item pair">Таня & Виктор</div>
+                    <div class="guest-item pair">Саргылана & Тускун</div>
+                    <div class="guest-item">Маргарита</div>
+                    <div class="guest-item">Мария</div>
+                    <div class="guest-item">Анна</div>
+                    <div class="guest-item">Светлана</div>
+                    <div class="guest-item">Сардана</div>
+                    <div class="guest-item">Людмила</div>
+                    <div class="guest-item">Марианна</div>
+                    <div class="guest-item">Тамара</div>
+                    <div class="guest-item">Клавдия</div>
+                    <div class="guest-item">Альберт</div>
+                    <div class="guest-item">Вилюян</div>
+                    <div class="guest-item">Сардаана</div>
+                    <div class="guest-item">Татьяна</div>
+                    <div class="guest-item">Римма</div>
+                    <div class="guest-item">Анна</div>
+                    <div class="guest-item">Катя</div>
+                    <div class="guest-item">Георгий</div>
+                    <div class="guest-item">Александр</div>
+                    <div class="guest-item">Прасковья</div>
+                    <div class="guest-item">Вероника</div>
+                    <div class="guest-item">Гульнара</div>
+                    <div class="guest-item">Матрена</div>
+                    <div class="guest-item">Наталья</div>
+                    <div class="guest-item">Мирослав</div>
+                    <div class="guest-item">Лена</div>
+                    <div class="guest-item">Александра</div>
+                    <div class="guest-item">Анфиса</div>
+                    <div class="guest-item">Варвара</div>
+                    <div class="guest-item">Ольга</div>
+                    <div class="guest-item">Сайыына</div>
+                    <div class="guest-item">Ульяна</div>
+                    <div class="guest-item">Полина</div>
+                    <div class="guest-item">Надежда</div>
+                    <div class="guest-item">Ксения</div>
+                    <div class="guest-item">Лия</div>
+                    <div class="guest-item">Иван</div>
+                    <div class="guest-item">Афанасий</div>
+                    <div class="guest-item">Арсен</div>
+                </div>
+                <p style="text-align: center; margin-top: 30px; color: #d4af37; font-style: italic;">
+                    ✦ Всех очень жду! ✦
+                </p>
+            </div>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="card">
+            <div class="contacts-section">
+                <div class="contacts-title">📲 ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
+                
+                <div class="contact-buttons">
+                    <a href="https://t.me/+79142309666" class="contact-btn" target="_blank">
+                        ✈️ Telegram
+                    </a>
+                    <a href="https://wa.me/79142309666" class="contact-btn" target="_blank">
+                        📱 WhatsApp
+                    </a>
+                </div>
+                
+                <div class="contact-phone">+7 914 230-96-66</div>
+                <p style="color: #f0d5c0; margin-top: 20px;">
+                    Марианна · звоните или пишите
+                </p>
+            </div>
+        </div>
+
+        <!-- ПОДВАЛ -->
+        <div class="footer">
+            ✦ 50 лет · 3 апреля 2026 · Якутск ✦
+        </div>
+
+    </div>
+
+    <script>
+        // ТАЙМЕР ДО 3 АПРЕЛЯ 2026 17:00 (Якутск = UTC+9)
+        function updateTimer() {
+            const eventDate = new Date('April 3, 2026 17:00:00 GMT+0900');
+            const now = new Date();
+            const diff = eventDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+
+</body>
+</html>
