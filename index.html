@@ -34,6 +34,10 @@
             box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
             border: 1px solid #f0e1d0;
             transition: 0.3s;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            max-width: 100%;
         }
 
         .card:hover {
@@ -47,28 +51,31 @@
 
         .years {
             font-family: 'Playfair Display', serif;
-            font-size: 5rem;
+            font-size: clamp(3rem, 8vw, 5rem);
             font-weight: 600;
             color: #b5876b;
             line-height: 1;
             margin-bottom: 5px;
+            white-space: nowrap;
         }
 
         .name {
             font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
             font-weight: 500;
             color: #3a3a3a;
             margin-bottom: 10px;
             letter-spacing: 1px;
+            word-break: break-word;
         }
 
         .subtitle {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 300;
             color: #b5876b;
             letter-spacing: 3px;
             text-transform: uppercase;
+            word-break: break-word;
         }
 
         /* ТАЙМЕР */
@@ -82,33 +89,35 @@
 
         .timer-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-size: clamp(1.3rem, 4vw, 1.5rem);
             color: #b5876b;
             margin-bottom: 20px;
             font-weight: 500;
+            word-break: break-word;
         }
 
         .timer-grid {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             flex-wrap: wrap;
         }
 
         .timer-item {
-            min-width: 70px;
+            min-width: 60px;
         }
 
         .timer-number {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 5vw, 2.5rem);
             font-weight: 500;
             color: #3a3a3a;
             line-height: 1;
+            white-space: nowrap;
         }
 
         .timer-label {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             text-transform: uppercase;
             color: #8a8a8a;
             letter-spacing: 1px;
@@ -121,43 +130,48 @@
 
         .date {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
             font-weight: 500;
             color: #b5876b;
+            white-space: nowrap;
         }
 
         .time {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
             color: #5a5a5a;
             font-weight: 300;
+            white-space: nowrap;
         }
 
         /* ЛОКАЦИЯ */
         .location-card {
             background: #f9f5f0;
             border-radius: 25px;
-            padding: 30px;
+            padding: 30px 25px;
             text-align: center;
+            word-break: break-word;
         }
 
         .location-name {
             font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
             color: #3a3a3a;
             margin-bottom: 5px;
+            word-break: break-word;
         }
 
         .location-address {
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
             color: #b5876b;
             margin-bottom: 20px;
+            word-break: break-word;
         }
 
         .map-container {
             margin: 20px 0;
             border-radius: 20px;
             overflow: hidden;
-            height: 250px;
+            height: 220px;
             border: 2px solid #e0cfbe;
         }
 
@@ -172,13 +186,14 @@
             margin-top: 15px;
             background: #b5876b;
             color: white;
-            padding: 12px 30px;
+            padding: 10px 25px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             transition: 0.3s;
             border: none;
+            white-space: nowrap;
         }
 
         .map-link:hover {
@@ -188,11 +203,12 @@
 
         /* ТЕКСТ */
         .message {
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
             line-height: 1.7;
             color: #3a3a3a;
             text-align: center;
             font-weight: 300;
+            word-break: break-word;
         }
 
         .message p {
@@ -201,7 +217,7 @@
 
         .signature {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-size: clamp(1.3rem, 4vw, 1.5rem);
             color: #b5876b;
             margin-top: 20px;
         }
@@ -209,27 +225,29 @@
         /* ГОСТИ */
         .guests-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
             color: #b5876b;
             margin-bottom: 20px;
             text-align: center;
             font-weight: 500;
+            word-break: break-word;
         }
 
         .guests-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
         }
 
         .guest-item {
             background: #f9f5f0;
-            padding: 8px 15px;
+            padding: 8px 12px;
             border-radius: 40px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             text-align: center;
             color: #3a3a3a;
             border: 1px solid #e0cfbe;
+            word-break: break-word;
         }
 
         .guest-item.pair {
@@ -243,13 +261,15 @@
             border-radius: 30px;
             padding: 40px 30px;
             text-align: center;
+            word-break: break-word;
         }
 
         .contacts-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
             color: #b5876b;
             margin-bottom: 20px;
+            word-break: break-word;
         }
 
         .contact-buttons {
@@ -264,17 +284,18 @@
             background: transparent;
             border: 2px solid #b5876b;
             color: white;
-            padding: 12px 25px;
+            padding: 10px 20px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             transition: 0.3s;
             display: flex;
             align-items: center;
             gap: 8px;
-            min-width: 160px;
+            min-width: 140px;
             justify-content: center;
+            white-space: nowrap;
         }
 
         .contact-btn:hover {
@@ -283,10 +304,11 @@
         }
 
         .contact-phone {
-            font-size: 1.4rem;
+            font-size: clamp(1.2rem, 4vw, 1.4rem);
             font-weight: 500;
             color: #b5876b;
             margin: 15px 0;
+            white-space: nowrap;
         }
 
         /* ПОДВАЛ */
@@ -294,19 +316,165 @@
             text-align: center;
             padding: 20px 0;
             color: #8a8a8a;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border-top: 1px solid #e0cfbe;
+            word-break: break-word;
         }
 
         /* АДАПТАЦИЯ */
         @media (max-width: 768px) {
-            .card { padding: 30px 20px; }
-            .years { font-size: 4rem; }
-            .name { font-size: 2.2rem; }
-            .date { font-size: 1.8rem; }
-            .timer-number { font-size: 2rem; }
-            .location-name { font-size: 1.5rem; }
-            .contact-btn { min-width: 140px; padding: 10px 20px; }
+            .card {
+                padding: 30px 20px;
+            }
+
+            .years {
+                font-size: 3.5rem;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+
+            .date {
+                font-size: 1.6rem;
+            }
+
+            .timer-number {
+                font-size: 2rem;
+            }
+
+            .location-name {
+                font-size: 1.5rem;
+            }
+
+            .contact-btn {
+                min-width: 130px;
+                padding: 8px 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .years {
+                white-space: normal;
+            }
+
+            .date {
+                white-space: normal;
+            }
+
+            .time {
+                white-space: normal;
+            }
+
+            .map-link {
+                white-space: normal;
+                padding: 8px 20px;
+            }
+
+            .contact-btn {
+                white-space: normal;
+                min-width: 100%;
+            }
+
+            .contact-phone {
+                white-space: normal;
+            }
+
+            .guests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 15px;
+            }
+
+            .years {
+                font-size: 3rem;
+            }
+
+            .name {
+                font-size: 1.6rem;
+            }
+
+            .timer-number {
+                font-size: 1.6rem;
+            }
+
+            .timer-item {
+                min-width: 50px;
+            }
+
+            .location-name {
+                font-size: 1.3rem;
+            }
+
+            .location-address {
+                font-size: 0.9rem;
+            }
+
+            .message {
+                font-size: 0.9rem;
+            }
+
+            .guests-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guest-item {
+                font-size: 0.85rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .contact-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .years {
+                font-size: 2.5rem;
+            }
+
+            .name {
+                font-size: 1.4rem;
+            }
+
+            .date {
+                font-size: 1.3rem;
+            }
+
+            .time {
+                font-size: 0.9rem;
+            }
+
+            .timer-number {
+                font-size: 1.4rem;
+            }
+
+            .timer-label {
+                font-size: 0.55rem;
+            }
+
+            .location-name {
+                font-size: 1.1rem;
+            }
+
+            .signature {
+                font-size: 1.1rem;
+            }
+
+            .contacts-title {
+                font-size: 1.3rem;
+            }
+
+            .contact-phone {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -314,7 +482,7 @@
 
     <div class="container">
 
-        <!-- ШАПКА -->
+        <!-- ШАПКА (ИСПРАВЛЕНО) -->
         <div class="card">
             <div class="hero">
                 <div class="years">50</div>
@@ -323,7 +491,7 @@
             </div>
         </div>
 
-        <!-- ТАЙМЕР + ДАТА -->
+        <!-- ТАЙМЕР + ДАТА (ИСПРАВЛЕНО) -->
         <div class="card">
             <div class="timer-section">
                 <div class="timer-title">До встречи осталось</div>
@@ -353,7 +521,7 @@
             </div>
         </div>
 
-        <!-- ЛОКАЦИЯ + КАРТА -->
+        <!-- ЛОКАЦИЯ + КАРТА (ИСПРАВЛЕНО) -->
         <div class="card">
             <div class="location-card">
                 <div class="location-name">Театр Эстрады</div>
@@ -369,7 +537,7 @@
             </div>
         </div>
 
-        <!-- ТЕКСТ -->
+        <!-- ТЕКСТ (ИСПРАВЛЕНО) -->
         <div class="card">
             <div class="message">
                 <p>Дорогие мои, родные!</p>
@@ -380,7 +548,7 @@
             </div>
         </div>
 
-        <!-- ГОСТИ -->
+        <!-- ГОСТИ (ИСПРАВЛЕНО) -->
         <div class="card">
             <div class="guests-title">гости</div>
             <div class="guests-grid">
@@ -430,7 +598,7 @@
             </div>
         </div>
 
-        <!-- КОНТАКТЫ -->
+        <!-- КОНТАКТЫ (ИСПРАВЛЕНО) -->
         <div class="card">
             <div class="contacts-card">
                 <div class="contacts-title">подтвердите</div>
@@ -445,11 +613,11 @@
                 </div>
                 
                 <div class="contact-phone">+7 914 230-96-66</div>
-                <p style="color: #b5876b;">Марианна · жду звонка</p>
+                <p style="color: #b5876b; font-size: 0.9rem;">Марианна · жду звонка</p>
             </div>
         </div>
 
-        <!-- ПОДВАЛ -->
+        <!-- ПОДВАЛ (ИСПРАВЛЕНО) -->
         <div class="footer">
             50 лет · 3 апреля 2026 · Якутск
         </div>
